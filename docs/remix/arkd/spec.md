@@ -11,13 +11,13 @@ A single Rust binary, `arkd`, with three roles:
   that only speak stdio.
 - `arkd <subcommand>` — CLI built on the same MCP client; no separate REST API.
 
-Callers: MCP clients (Claude Code, Devin, pi, Hermes, Grok CLI) on this machine,
+Callers: MCP clients (Claude Code, Devin, pi, Hermes, Grok CLI) on the same machine,
 on the LAN, or over a Cloudflare Tunnel. One daemon per host that runs the game
 (Mac with PlayCover, a Windows PC with MuMu); clients choose the daemon by URL.
 
 ## Hard constraints
 
-- Language: Rust (edition 2024, toolchain 1.97 locally; MSRV follows `maa-cli`).
+- Language: Rust 1.88 or later (edition 2024).
 - MaaCore is loaded at runtime via `maa-sys`/`maa-core` from the official
   `maa-cli` repository (git dependency pinned to a commit). No compile-time link.
 - License: AGPL-3.0-only (matches MaaCore and maa-cli).

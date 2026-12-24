@@ -1,9 +1,9 @@
 # arkd
 
-Daemon, MCP server and CLI for driving Arknights through MaaCore and
-PlayTools. One Rust binary owns the MaaCore instance, the game connection and
-the battle loop; every agent, CLI or proxy talks to it over MCP — no client
-ever links MaaCore or holds FFI state of its own.
+arkd lets coding agents play Arknights on your Mac or Windows PC. One background
+process controls the game through MaaCore, the engine of
+[MAA (MaaAssistantArknights)](https://github.com/MaaAssistantArknights/MaaAssistantArknights).
+Agents use it over MCP, and the `arkd` command does the same from a terminal.
 
 ## Architecture
 
@@ -111,5 +111,5 @@ cargo test --workspace
 cargo build --release -p arkd
 ```
 
-License: AGPL-3.0-only (see `LICENSE`). Third-party provenance and vendored
-sources: `PROVENANCE.md`.
+License: AGPL-3.0-only (see `LICENSE`). What was taken from other projects:
+`PROVENANCE.md`.

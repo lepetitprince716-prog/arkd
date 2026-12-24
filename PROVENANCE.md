@@ -10,8 +10,7 @@ changed. Dependencies consumed unmodified through Cargo are listed in
 - Commit: `aebb5e9e064a18c81f5241b8e83baa5ed10bc385` (2026-08-19)
 - License: AGPL-3.0-only
 - Used as git dependencies: `maa-sys` (runtime feature), `maa-core`,
-  `maa-types`, `maa-ffi-types`. No source vendored at the time of writing; if a
-  crate is vendored later, record the paths and modifications here.
+  `maa-types`, `maa-ffi-types`. No source is vendored.
 
 ## arkauto (lepetitprince716-prog/arkauto)
 
