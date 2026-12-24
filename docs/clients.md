@@ -109,13 +109,6 @@ A Hermes gateway running on the same Mac reaches arkd over loopback — no
 tunnel needed on that path; the `url: http://127.0.0.1:7717/mcp` form without
 headers is enough.
 
-## pi
-
-No documented MCP server configuration was found for pi on this machine
-(`~/.pi/agent/settings.json` carries no MCP section). Check pi's own docs for
-its MCP config shape; when it supports stdio servers, `arkd mcp` is the entry
-point.
-
 ## Codex (`~/.codex/config.toml`)
 
 Codex MCP entries are stdio only:

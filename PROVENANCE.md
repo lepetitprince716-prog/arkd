@@ -27,14 +27,11 @@ changed. Dependencies consumed unmodified through Cargo are listed in
   - fake MaaCore used by the test suite (`tests/fake_core.py`)
   - MCP tool descriptions and server instructions (`server.py`), condensed
 
-## arknights-agent-tools (workspace directory, same author)
+## Earlier Python tools by the same author (unpublished)
 
-- `battle.py`: `start_fight_and_pause`, `deploy_batch`, `run_until`, `pause`,
-  `is_paused` rewritten as daemon-side battle primitives; the PNG size
-  threshold heuristic was replaced by HUD template matching
-- `maatools.py`: PlayTools frame protocol (`MAA\0` handshake, `VERN`, `SIZE`,
-  `BNDL`, `TUCH`) rewritten; `SCRN` and `BGR` capture added from MaaCore's
-  `PlayToolsController.cpp`
+- Rewritten in Rust: the battle tools that start, pause, deploy and resume, and
+  the PlayTools client (`MAA\0` handshake, `VERN`, `SIZE`, `BNDL`, `TUCH`)
+- `SCRN` and `BGR` capture follow MaaCore's `PlayToolsController.cpp`
 
 ## MaaAssistantArknights (MaaCore)
 
