@@ -1,9 +1,9 @@
 # arkd
 
-Daemon, MCP server and CLI for driving Arknights through MaaCore and
-PlayTools. One Rust binary owns the MaaCore instance, the game connection and
-the battle loop; every agent, CLI or proxy talks to it over MCP — no client
-ever links MaaCore or holds FFI state of its own.
+arkd lets coding agents play Arknights on your Mac or Windows PC. One background
+process controls the game through MaaCore, the engine of
+[MAA (MaaAssistantArknights)](https://github.com/MaaAssistantArknights/MaaAssistantArknights).
+Agents use it over MCP, and the `arkd` command does the same from a terminal.
 
 ## Architecture
 
@@ -74,14 +74,19 @@ map into MaaCore, it does not navigate the game. The `start` step matches both
 开始行动 and 开始演习, so a zero-sanity drill is run by entering the formation
 screen through the stage's 演习 (practice) button first. The intended loop is:
 
-1. `battle_start_paused <stage>` — loads the tile map, starts the fight and
+1. `battle_start_paused` with a `stage`: loads the tile map, starts the fight and
    pauses as soon as the field renders (HUD template, or start-step
    completion as the fallback signal). Returns the paused frame.
 2. Inspect the frame; plan deployments.
-3. `battle_deploy_batch […]` — deploys each operator while paused; per-step
-   errors are reported without aborting the batch.
-4. `battle_resume_until --seconds N` — resumes; returns when the screen
+3. `battle_deploy_batch` with a `plan`: deploys each operator while paused;
+   per-step errors are reported without aborting the batch.
+4. `battle_resume_until` with `seconds: N`: resumes; returns when the screen
    settles or pauses again on timeout. Look, deploy, repeat.
+
+From a terminal, the same steps are `arkd battle start-paused STAGE`,
+`arkd battle deploy PLAN.json` and `arkd battle resume --seconds N`.
+`PLAN.json` is a JSON array of steps, each with `name`, `location` (`[x, y]`) and an
+optional `direction`.
 
 Do not reproduce this with `battle_start` + `screen_tap`: the pause window is
 timing-sensitive and the battle context must stay in the daemon process.
@@ -106,5 +111,5 @@ cargo test --workspace
 cargo build --release -p arkd
 ```
 
-License: AGPL-3.0-only (see `LICENSE`). Third-party provenance and vendored
-sources: `PROVENANCE.md`.
+License: AGPL-3.0-only (see `LICENSE`). What was taken from other projects:
+`PROVENANCE.md`.
